@@ -1,5 +1,14 @@
 # F3 — Status
 
+## Update 2026-12-05: monthly review of the Atlas figures (pass 3) on branch `atlas-review-2026-12`, NOT merged, NOT deployed
+
+- Scheduled run, nobody present. 27 searches or pages. Record: `audit/atlas-figure-review.md` (86 rows: 33 `O`, 20 `P`, 28 `S`, 2 `W`, 2 `X`, 1 n/a).
+- **One correction:** the 2030 power mix for data centres. "Coal about half in China" was 57% in the IEA's report; the page now gives 59% (US gas), 57% (China coal), 68% (EU renewables).
+- **Confirmed in the original:** 1,500 TWh in 2035, +70% emissions, the 93 AI sites (IEA World Energy Outlook 2026); both figures of the water study (the paper); the UN vote 164-6-7 (UN record); four EU AI Act dates (Official Journal).
+- **Newer numbers added beside the old ones, none replaced:** water 885 billion litres in 2025; FDA list over 1,600 devices (Sept 2026); a UN committee vote of October 2026.
+- **For the editor:** the forest-clearing sentence (one reported case found in Finland; page left as it is because a test fixes that sentence); the words "first" and "valued the service" for the rice trial; whether the water tile should move to the 2025 figure. The link check failed (no outside network in the shell).
+- No model output, notice, label, test or decision status was changed.
+
 ## Update 2026-11-27 (later): PR 29 merged and the site deployed at the editor's instruction
 
 - The editor wrote "merge and deploy". PR 29 merged (merge commit `da26ffd`). The Pages workflow, started by hand on `main` at 02:39 UTC, finished with status success.
