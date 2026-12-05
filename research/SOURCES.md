@@ -172,3 +172,16 @@ Read on 2026-11-25. **Status of every entry: figure read in the linked page; NOT
 - `wm-lecun`: LeCun, A path towards autonomous machine intelligence (2022). https://openreview.net/pdf?id=BZ5a1r-kVsf
 - `wm-platonic`: Balestriero and LeCun, paper on shared representations (October 2026), arXiv 2610.39302. https://arxiv.org/abs/2610.39302
 - `wm-rebuttal`: Rebuttal of that paper, arXiv 2611.16182. https://arxiv.org/abs/2611.16182
+
+Added by the review of 2026-12-05 (pass 3 of `audit/atlas-figure-review.md`). Each was opened that day; these are originals or the publisher's own pages unless marked.
+
+- `iea-weo-rep`: IEA, World Energy Outlook 2026, full report (original; data-centre passages read: 1 500 TWh in 2035, +70% emissions by 2030, 93 AI sites, 2030 supply mix, water 885 billion litres in 2025). https://www.iea.org/reports/world-energy-outlook-2026
+- `rosa-est`: Rosa et al., One quarter of global data centers are located in water-stressed areas, Environmental Science & Technology, 2026 (original, open access). https://doi.org/10.1021/acs.est.6c08088
+- `fda-ai`: US FDA, Artificial intelligence-enabled medical devices (official page, updated 22 Sept 2026). https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices
+- `eu-oj`: Regulation (EU) 2026/1744 amending the AI Act, Official Journal, 24 July 2026 (original). https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng
+- `mil-un`: UN Digital Library, record of General Assembly resolution 80/57 (official record; vote totals only). https://digitallibrary.un.org/record/4095989
+- `mil-act3`: Arms Control Today, Autonomous weapons deliberations reach a turning point, December 2026 (secondary). https://www.armscontrol.org/act/2026-12/news/autonomous-weapons-deliberations-reach-turning-point
+- `nf-rct` (link replaced; it pointed to a LinkedIn profile): Aouad, Sungu, Taneri and Ucel, AI advisory for smallholder farmers, SSRN working paper, Oct 2026 (authors' abstract read, paper not read). https://ssrn.com/abstract=7572761
+- `cr-wmg-udio`, `cr-wmg-suno`: Warner Music Group's own announcements (read in search excerpts, pages not opened in full). https://www.wmg.com/news/warner-music-group-and-udio-collaborate-to-build-a-new-licensed-music-creation-service and https://www.wmg.com/news/warner-music-group-and-suno-forge-groundbreaking-partnership
+- `cr-usco`: US Copyright Office, notice on Part 2 of its report on copyright and AI, 29 Jan 2025 (read in excerpts). https://www.copyright.gov/newsnet/2025/1060.html
+- Found, **not on any page**: The Guardian, 29 Oct 2026, on a Finnish police investigation into forest clearing at a planned data-centre site (secondary; an allegation). https://www.theguardian.com/world/2026/oct/29/finland-criminal-investigation-google-clearing-forest-datacentre

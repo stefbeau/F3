@@ -194,7 +194,17 @@ src('nf-jae', 'Ammar et al., AI and decision support in applied ecology (Journal
 src('nf-conv', 'The Conversation (via SANBI), AI in nature conservation (June 2026)', 'https://opus.sanbi.org/bitstreams/a9aaf849-ab16-4625-be6b-cacc0e2358c4/download')
 src('nf-wb', 'World Bank fact sheet, Harnessing AI for agricultural transformation', 'https://thedocs.worldbank.org/en/doc/5f6713ffe87d349fd09c40ec3803c7bb-0320012025/original/fact-sheet-harnessing-AI-for-agricultural-transformation.pdf')
 src('nf-wbblog', 'World Bank blog, Can AI give small-scale producers the right advice?', 'https://blogs.worldbank.org/en/agfood/can-ai-give-small-scale-producers-the-right-advice-')
-src('nf-rct', 'Authors’ summary of a randomised field experiment on AI advice for smallholders (SSRN paper)', 'https://tr.linkedin.com/in/ali-bakan-20579586')
+src('nf-rct', 'Aouad, Sungu, Taneri and Ucel, AI advisory for smallholder farmers: a randomized field experiment in the Philippines and India (SSRN working paper, Oct 2026; abstract read 2026-12-05)', 'https://ssrn.com/abstract=7572761')
+# Added by the review of 2026-12-05 (audit/atlas-figure-review.md, pass 3). Each was opened on that day.
+src('iea-weo-rep', 'IEA, World Energy Outlook 2026, full report (read 2026-12-05)', 'https://www.iea.org/reports/world-energy-outlook-2026')
+src('rosa-est', 'Rosa et al., One quarter of global data centers are located in water-stressed areas, Environmental Science & Technology, 2026 (the paper, read 2026-12-05)', 'https://doi.org/10.1021/acs.est.6c08088')
+src('fda-ai', 'US Food and Drug Administration, Artificial intelligence-enabled medical devices (page updated 22 Sept 2026; read 2026-12-05)', 'https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices')
+src('eu-oj', 'Regulation (EU) 2026/1744 amending the AI Act, Official Journal of the European Union, 24 July 2026 (read 2026-12-05)', 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng')
+src('mil-un', 'UN Digital Library, record of General Assembly resolution 80/57 (read 2026-12-05)', 'https://digitallibrary.un.org/record/4095989')
+src('mil-act3', 'Arms Control Today, Autonomous weapons deliberations reach a turning point (Dec 2026)', 'https://www.armscontrol.org/act/2026-12/news/autonomous-weapons-deliberations-reach-turning-point')
+src('cr-wmg-udio', 'Warner Music Group, announcement of its agreement with Udio (Nov 2025)', 'https://www.wmg.com/news/warner-music-group-and-udio-collaborate-to-build-a-new-licensed-music-creation-service')
+src('cr-wmg-suno', 'Warner Music Group, announcement of its agreement with Suno', 'https://www.wmg.com/news/warner-music-group-and-suno-forge-groundbreaking-partnership')
+src('cr-usco', 'US Copyright Office, notice on Part 2 of its report on copyright and AI (29 Jan 2025)', 'https://www.copyright.gov/newsnet/2025/1060.html')
 src('nf-3ie', '3ie rapid review, The use of AI in food and agriculture systems', 'https://www.grtd.fcdo.gov.uk/research/the-use-of-artificial-intelligence-in-food-and-agriculture-systems/')
 src('nf-dte', 'Down To Earth, AI offers promise for agriculture, but smallholders risk being left behind', 'https://www.downtoearth.org.in/agriculture/ai-offers-promise-for-agriculture-but-smallholder-farmers-risk-being-left-behind')
 
@@ -391,22 +401,22 @@ def render(data: dict, stamp: dict, page) -> dict:
         out[name] = page("F3 Explorer v0.2: Atlas, " + title, "atlas.html", shell(name, body + f3_box(key, data) + refs(keys)), "", stamp, "", kind="reading")
 
     # ---------------- energy
-    K=['iea-weo','iea-70','iea-mix','iea-ai','iea-news','tr-93','erock', 'iea-weo-orig']
+    K=['iea-weo','iea-70','iea-mix','iea-ai','iea-news','tr-93','erock', 'iea-weo-orig', 'iea-weo-rep']
     body=f'''
     <header class="at-stack"><h1>Power and climate</h1>
     <p class="lead">AI runs on electricity. Demand from data centres is on course to double within four years, and in the two largest markets most of the new supply comes from gas and coal.</p></header>
     <section class="at-tiles">
-    {tile('Data-centre electricity','1,000 TWh','a year by 2030, up from about 500 today, then 1,500 by 2035'+c(K,'iea-weo')+c(K,'iea-weo-orig'),'acc')}
+    {tile('Data-centre electricity','1,000 TWh','a year by 2030, up from about 500 today, then 1,500 by 2035'+c(K,'iea-weo')+c(K,'iea-weo-orig')+c(K,'iea-weo-rep'),'acc')}
     {tile('Growth in 2025','17%','against 3% for all electricity demand'+c(K,'iea-weo'),'acc')}
-    {tile('Carbon emissions','+70%','from data centres by 2030'+c(K,'iea-70'),'stress')}
-    {tile('Under construction','50 GW','across 93 large AI sites tracked by the IEA'+c(K,'tr-93'),'acc')}
+    {tile('Carbon emissions','+70%','from data centres by 2030'+c(K,'iea-70')+c(K,'iea-weo-rep'),'stress')}
+    {tile('Under construction','50 GW','across 93 large AI sites tracked by the IEA'+c(K,'tr-93')+c(K,'iea-weo-rep'),'acc')}
     </section>
     <section class="card at-stack"><h2>Electricity used by data centres</h2>
     {bars([('Today',500,''),('2030',1000,''),('2035',1500,'')],'TWh','IEA World Energy Outlook 2026, Stated Policies Scenario, terawatt-hours a year')}
     </section>
     <section class="at-stack"><h2>What is happening</h2>
-    <p>The International Energy Agency expects data centres to use twice as much electricity in 2030 as today, with AI responsible for about three-quarters of the increase.{c(K,'iea-70')} The capacity of the large AI sites it tracks rose from under 2 GW to about 17 GW in two years.{c(K,'tr-93')}</p>
-    <p>The supply mix differs sharply by region. By 2030 gas is expected to provide about 60% of the power for data centres in the United States, coal about half in China, and renewables about 70% in the European Union.{c(K,'iea-mix')}</p>
+    <p>The International Energy Agency expects data centres to use twice as much electricity in 2030 as today, with AI responsible for about three-quarters of the increase.{c(K,'iea-70')} The capacity of the large AI sites it tracks rose from under 2 GW to about 17 GW in two years.{c(K,'tr-93')}{c(K,'iea-weo-rep')}</p>
+    <p>The supply mix differs sharply by region. By 2030 gas is expected to provide 59% of the power for data centres in the United States, coal 57% in China, and renewables 68% in the European Union.{c(K,'iea-mix')}{c(K,'iea-weo-rep')}</p>
     <p>Power, not chips, is now the constraint. A data centre can be built in two to three years, while grid connections and new generation take four to eight, so operators are installing their own gas plants.{c(K,'erock')} Five large technology companies spent more than $400 billion on capital projects in 2025.{c(K,'iea-news')}</p>
     <p>In absolute terms the sector is still small: about 180 million tonnes of CO₂ a year, or 0.5% of emissions from burning fuels. It is one of the few sectors whose emissions are still rising.{c(K,'iea-ai')}</p></section>
     <section class="at-stack"><h2>The ledger</h2>
@@ -418,22 +428,22 @@ def render(data: dict, stamp: dict, page) -> dict:
     topic('energy', 'Power and climate', body, K)
 
     # ---------------- water
-    K=['nat-water','earth-water','sf-water','bb-water','ceres','dcmap','qro','chile','sfex']
+    K=['nat-water','earth-water','sf-water','bb-water','ceres','dcmap','qro','chile','sfex', 'rosa-est', 'iea-weo-rep']
     body=f'''
     <header class="at-stack"><h1>Water</h1>
     <p class="lead">Servers are cooled with water, and the electricity that feeds them needs water too. Consumption is set to double by 2030, often in places that are already short.</p></header>
     <section class="at-tiles">
     {tile('Consumed each year','560 bn litres','in 2023, rising to about 1,200 billion by 2030'+c(K,'nat-water'),'stress')}
-    {tile('In water-short regions','1 in 4','data centres: 2,315 of 9,347 worldwide'+c(K,'sf-water'),'stress')}
-    {tile('At 3 °C of warming','1 in 3','data centres would be in water-short regions'+c(K,'earth-water'),'stress')}
+    {tile('In water-short regions','1 in 4','data centres: 2,315 of 9,347 worldwide'+c(K,'sf-water')+c(K,'rosa-est'),'stress')}
+    {tile('At 3 °C of warming','1 in 3','data centres would be in water-short regions'+c(K,'earth-water')+c(K,'rosa-est'),'stress')}
     {tile('One 100 MW site','2 m litres','a day, on average in the United States'+c(K,'bb-water'),'acc')}
     </section>
     <section class="card at-stack"><h2>Where the pressure falls</h2>{world_map()}</section>
     <section class="card at-stack"><h2>Water consumed by data centres</h2>
     {bars([('2023',560,'s'),('2030',1200,'s')],'bn litres','IEA estimate and projection, billion litres a year')}</section>
     <section class="at-stack"><h2>What is happening</h2>
-    <p>Only about a quarter of the water is used directly for cooling.{c(K,'nat-water')} The rest is consumed making the electricity and the chips. In seven US states, data centres depend on an estimated 3.4 trillion gallons of freshwater a year through their power supply.{c(K,'ceres')}</p>
-    <p>A 2026 study mapped all 9,347 operational data centres against local water balance. A quarter sit where demand outstrips supply for at least one month a year. The authors use water conditions of 2001 to 2010 and call their shortfall estimates an upper bound, since reservoirs, transfers and desalination are not counted. The hotspots are the western United States, Spain, Italy, India and the Gulf states, and in Spain 64% of sites are affected.{c(K,'earth-water')}{c(K,'sf-water')}</p>
+    <p>Only about a quarter of the water is used directly for cooling.{c(K,'nat-water')} The rest is consumed making the electricity and the chips. A newer IEA estimate, in its World Energy Outlook 2026, puts the total at 885 billion litres in 2025, of which 240 billion were used inside data centres.{c(K,'iea-weo-rep')} In seven US states, data centres depend on an estimated 3.4 trillion gallons of freshwater a year through their power supply.{c(K,'ceres')}</p>
+    <p>A 2026 study mapped all 9,347 operational data centres against local water balance. A quarter sit where demand outstrips supply for at least one month a year. The authors use water conditions of 2001 to 2010 and call their shortfall estimates an upper bound, since reservoirs, transfers and desalination are not counted. The hotspots are the western United States, Spain, Italy, India and the Gulf states, and in Spain 64% of sites are affected.{c(K,'earth-water')}{c(K,'sf-water')} At 3 °C of warming the paper counts 3,045 sites with a shortfall, 33% of the total.{c(K,'rosa-est')}</p>
     <p>In Arizona every one of 149 rated sites is in an area of extremely high water stress.{c(K,'dcmap')} In Querétaro, Mexico, a data-centre hub is growing in a state hit hard by drought.{c(K,'qro')} Near Santiago, Chile, a project was planned on the capital's strained aquifer.{c(K,'chile')}</p></section>
     {fig(propbar([(25, "a"), (75, "b")], "One bar split in two. About a quarter of the water data centres consume is used on site for cooling. About three quarters is consumed making their electricity and chips."), "About a quarter of the water is used on site for cooling; the rest is consumed making the electricity and the chips (IEA figures, read in a secondary report)." + c(K,'nat-water'))}
     {legend([("a", "Cooling on site, about 25%"), ("b", "Electricity and chips, about 75%")])}
@@ -559,7 +569,7 @@ def render(data: dict, stamp: dict, page) -> dict:
     topic("worldmodels", "World models", body, K)
 
     # ---------------- health
-    K=['aiindex','healio','epoc','stan-clin','single','f3data']
+    K=['aiindex','healio','epoc','stan-clin','single','f3data', 'fda-ai']
     body=f'''
     <header class="at-stack"><h1>Health and science</h1>
     <p class="lead">Medicine has adopted AI quickly, and in trials doctors decide better with it. Proof that patients end up healthier is still rare.</p></header>
@@ -573,7 +583,7 @@ def render(data: dict, stamp: dict, page) -> dict:
     {bars([('All cleared devices',1357,'m'),('Linked to a prospective trial',34,''),('With patient-outcome studies',3,'s')],'devices','2026 census published in PLOS Digital Health, number of devices')}</section>
     <section class="at-stack"><h2>What is happening</h2>
     <p><strong>In the clinic.</strong> The tools gaining ground are those that fit existing work, such as AI scribes that write up consultations and systems that warn of sepsis.{c(K,'aiindex')} In one trial with 238 providers, scribes cut documentation time by nearly 10%.{c(K,'single')} A randomised trial found that physicians using AI alongside their usual resources made better treatment decisions.{c(K,'stan-clin')}</p>
-    <p><strong>The evidence gap.</strong> Most devices reach the market through routes that need no new clinical trial.{c(K,'aiindex')} A 2026 census traced every cleared device: 34 of 1,357 were linked to a registered prospective trial, and three had published results on outcomes such as death or illness.{c(K,'epoc')}{c(K,'healio')}</p>
+    <p><strong>The evidence gap.</strong> Most devices reach the market through routes that need no new clinical trial.{c(K,'aiindex')} A 2026 census traced every cleared device: 34 of 1,357 were linked to a registered prospective trial, and three had published results on outcomes such as death or illness.{c(K,'epoc')}{c(K,'healio')} The regulator’s list has grown since that census: the FDA counted more than 1,600 authorised AI-enabled devices as of September 2026.{c(K,'fda-ai')}</p>
     <p><strong>In the lab.</strong> AI now designs proteins and models cells, and leading systems outscore most physicians on structured clinical tests. Nearly half of clinical AI studies still use simulated cases and not real patient data.{c(K,'aiindex')}</p></section>
     {fig(dots([(1357, "cleared devices", "e"), (34, "with a registered trial", "a"), (3, "tested on patient outcomes", "b")], "Three circles sized by area. 1,357 AI medical devices cleared by the US regulator. 34 linked to a registered prospective trial. 3 with studies of patient outcomes."), "Circle areas are proportional. Devices cleared in the United States through 5 December 2025." + c(K,'healio'))}
     <section class="at-stack"><h2>The ledger</h2>
@@ -612,7 +622,7 @@ def render(data: dict, stamp: dict, page) -> dict:
     topic('mind', 'Learning, minds and information', body, K)
 
     # ---------------- safety
-    K=['iasr','iasr-heise','iasr-soc','iasr-asis','iasr-au','fpf','aj-act','brookings','aj-divide','undp', 'iasr-exec', 'itu-ff']
+    K=['iasr','iasr-heise','iasr-soc','iasr-asis','iasr-au','fpf','aj-act','brookings','aj-divide','undp', 'iasr-exec', 'itu-ff', 'eu-oj']
     body=f'''
     <header class="at-stack"><h1>Safety, access and rules</h1>
     <p class="lead">Capabilities are advancing faster than the means to control them, access to the technology is very uneven, and the first binding rules are arriving in stages.</p></header>
@@ -628,8 +638,8 @@ def render(data: dict, stamp: dict, page) -> dict:
     <section class="at-stack"><h2>Who has access</h2>
     <p>Only 32 countries host data centres specialised for AI.{c(K,'brookings')} Just 7% of African languages are represented in AI translation tools.{c(K,'aj-divide')} At the same time AI reached 1.2 billion users in three years, nearly 70% of them in developing countries.{c(K,'undp')} The UN Development Programme warns of a possible widening gap between countries, and says it is not inevitable.{c(K,'undp')}</p></section>
     <section class="card at-stack"><h2>How the first major law is arriving: the EU AI Act</h2>
-    {fig(timeline([("February 2025", "Bans on prohibited practices; duty to promote AI literacy"), ("August 2025", "Obligations for providers of general-purpose AI models"), ("August 2026", "Transparency rules, including labelling of AI-generated content"), ("December 2027 and August 2028", "Rules for high-risk systems, postponed by an amending law published in July 2026")]), "Dates on which parts of the EU AI Act apply." + c(K,'fpf'))}
-    <p class="small">Timeline from the Future of Privacy Forum and Al Jazeera.{c(K,'fpf')}{c(K,'aj-act')} Other countries are taking different approaches; this table shows one law, not a judgement on which approach is right.</p></section>
+    {fig(timeline([("February 2025", "Bans on prohibited practices; duty to promote AI literacy"), ("August 2025", "Obligations for providers of general-purpose AI models"), ("August 2026", "Transparency rules, including labelling of AI-generated content"), ("December 2027 and August 2028", "Rules for high-risk systems, postponed by an amending law published in July 2026")]), "Dates on which parts of the EU AI Act apply." + c(K,'fpf') + c(K,'eu-oj'))}
+    <p class="small">Timeline from the Future of Privacy Forum and Al Jazeera.{c(K,'fpf')}{c(K,'aj-act')} The dates of February 2025, August 2026, December 2027 and August 2028 were checked in the amending law itself; under it, providers of generative systems already on the market before 2 August 2026 had until 2 December 2026 to mark their output.{c(K,'eu-oj')} Other countries are taking different approaches; this table shows one law, not a judgement on which approach is right.</p></section>
     <section class="at-stack"><h2>The ledger</h2>
     {ledger(['A shared scientific picture of the risks, backed by more than 30 countries.'+c(K,'iasr'),'More developers publishing how they intend to manage risk.'+c(K,'iasr-soc'),'Rapid uptake in developing countries.'+c(K,'undp')],
             ['Misuse for fraud, deepfakes and cyberattacks is already documented.'+c(K,'iasr-asis'),'Computing power concentrated in a few countries and firms.'+c(K,'brookings'),'Countries that rely on foreign systems gain access but little control.'],
@@ -640,12 +650,12 @@ def render(data: dict, stamp: dict, page) -> dict:
 
 
     # ---------------- military
-    K = ["mil-ac1", "mil-oj", "mil-ac2", "mil-fortune", "mil-hurriyet", "mil-reuters", "mil-ars", "mil-bbg", "mil-dscoop", "mil-carnegie", "mil-hrw", "mil-perry", "mil-sipri1", "mil-sipri2", "mil-unric"]
+    K = ["mil-ac1", "mil-oj", "mil-ac2", "mil-fortune", "mil-hurriyet", "mil-reuters", "mil-ars", "mil-bbg", "mil-dscoop", "mil-carnegie", "mil-hrw", "mil-perry", "mil-sipri1", "mil-sipri2", "mil-unric", "mil-un", "mil-act3"]
     body = f'''
 <header class="at-stack"><h1>Military use</h1>
 <p class="lead">AI already helps armies find targets and steer drones. Spending is rising fast, and talks on binding rules have not produced a treaty.</p></header>
 <section class="at-tiles">
-{tile("UN vote, December 2025", "164 to 6", "for a resolution on lethal autonomous weapons; 7 abstentions" + c(K, "mil-oj"), "acc")}
+{tile("UN vote, December 2025", "164 to 6", "for a resolution on lethal autonomous weapons; 7 abstentions" + c(K, "mil-oj") + c(K, "mil-un"), "acc")}
 {tile("Systems in the field", "about 200", "autonomous weapon systems tracked in Ukraine, the Middle East and Africa" + c(K, "mil-reuters"), "stress")}
 {tile("US request for 2027", "$54 bn", "for its autonomous warfare group, up from about $226 million" + c(K, "mil-ars"), "stress")}
 {tile("High-end targeting AI", "8 countries", "are said to have such systems today" + c(K, "mil-carnegie"), "acc")}
@@ -656,9 +666,9 @@ def render(data: dict, stamp: dict, page) -> dict:
 <section class="at-stack"><h2>What is happening</h2>
 <p><strong>On the battlefield.</strong> Testimony to the US Congress in September 2026 describes AI targeting systems in use in Ukraine, Gaza and Iran, and names eight countries with high-end systems: China, Israel, North Korea, Russia, South Korea, Ukraine, the United Kingdom and the United States.{c(K, "mil-carnegie")} The UN Secretary-General’s 2025 report lists uses that already exist, including drones that keep steering to a target under electronic jamming.{c(K, "mil-unric")}</p>
 <p><strong>Does it protect civilians or endanger them?</strong> The evidence is disputed. Supporters argue that faster data processing can make targeting more precise and reduce human error, and a Pentagon spokesperson has said autonomous weapons might pose less risk to civilians than conventional ones.{c(K, "mil-perry")}{c(K, "mil-reuters")} Researchers who studied reporting from Gaza conclude that systems built to produce many targets quickly contributed to strikes that increased civilian harm, partly because of accuracy limits.{c(K, "mil-perry")} Human Rights Watch says adoption is outpacing the testing that lawful use depends on.{c(K, "mil-hrw")}</p>
-<p><strong>Rules.</strong> The UN General Assembly adopted a resolution on lethal autonomous weapons in December 2025 by 164 votes to 6. The United States, which had supported the 2023 and 2024 texts, voted against, with Russia, Israel, Belarus, Burundi and North Korea.{c(K, "mil-oj")} A second resolution on AI in the military domain passed its committee 166 to 5.{c(K, "mil-ac1")} States held their first UN exchange on military AI in Geneva in June 2026.{c(K, "mil-ac2")} In August 2026 the UN Secretary-General and the president of the Red Cross renewed their call for binding rules, and a review conference opened in Geneva on 16 November.{c(K, "mil-fortune")}{c(K, "mil-hurriyet")} The United States has said it is not convinced existing law is insufficient.{c(K, "mil-reuters")}</p>
+<p><strong>Rules.</strong> The UN General Assembly adopted a resolution on lethal autonomous weapons in December 2025 by 164 votes to 6.{c(K, "mil-un")} The United States, which had supported the 2023 and 2024 texts, voted against, with Russia, Israel, Belarus, Burundi and North Korea.{c(K, "mil-oj")} A second resolution on AI in the military domain passed its committee 166 to 5.{c(K, "mil-ac1")} In October 2026 the Assembly’s First Committee approved a further text on autonomous weapons by 163 votes to 5, with 9 abstentions; no vote of the full Assembly on it was listed by 5 December 2026.{c(K, "mil-act3")} States held their first UN exchange on military AI in Geneva in June 2026.{c(K, "mil-ac2")} In August 2026 the UN Secretary-General and the president of the Red Cross renewed their call for binding rules, and a review conference opened in Geneva on 16 November.{c(K, "mil-fortune")}{c(K, "mil-hurriyet")} It closed on 20 November without a mandate to negotiate binding rules; states agreed to go on working, by consensus, on an instrument.{c(K, "mil-act3")} The United States has said it is not convinced existing law is insufficient.{c(K, "mil-reuters")}</p>
 <p><strong>Nuclear weapons.</strong> Just over half of the nuclear-armed states have said explicitly that they will keep humans in control of decisions to use nuclear weapons.{c(K, "mil-sipri1")} SIPRI warns that military AI can raise the risk of escalation even when it is not built into nuclear systems.{c(K, "mil-sipri1")} A UN resolution on AI in nuclear command and control also passed in 2025, with the United States voting no.{c(K, "mil-ac1")}</p></section>
-{fig(propbar([(164, "a"), (7, "e"), (6, "b")], "One bar split in three. 164 states voted for the 2025 United Nations resolution on lethal autonomous weapons, 7 abstained and 6 voted against."), "UN General Assembly resolution 80/57, 1 December 2025." + c(K, "mil-oj"))}
+{fig(propbar([(164, "a"), (7, "e"), (6, "b")], "One bar split in three. 164 states voted for the 2025 United Nations resolution on lethal autonomous weapons, 7 abstained and 6 voted against."), "UN General Assembly resolution 80/57, 1 December 2025." + c(K, "mil-oj") + c(K, "mil-un"))}
 {legend([("a", "For: 164"), ("e", "Abstained: 7"), ("b", "Against: 6")])}
 <section class="at-stack"><h2>The ledger</h2>
 {ledger(["Faster processing of intelligence, and claims of greater precision." + c(K, "mil-perry"), "Cheap autonomous systems can defend against larger forces, as Ukraine’s use of drones shows.", "SIPRI also studies ways AI could reduce nuclear risk, for example in verification." + c(K, "mil-sipri2")],
@@ -669,7 +679,7 @@ def render(data: dict, stamp: dict, page) -> dict:
     topic("military", "Military use", body, K)
 
     # ---------------- creative
-    K = ["cr-pymnts", "cr-cleary", "cr-dj", "cr-pg", "cr-nrf", "cr-week"]
+    K = ["cr-pymnts", "cr-cleary", "cr-dj", "cr-pg", "cr-nrf", "cr-week", "cr-wmg-udio", "cr-wmg-suno", "cr-usco"]
     body = f'''
 <header class="at-stack"><h1>Creative work and copyright</h1>
 <p class="lead">AI models were trained on books, images and music made by people. Courts are now deciding whether that was lawful, and who gets paid.</p></header>
@@ -681,8 +691,8 @@ def render(data: dict, stamp: dict, page) -> dict:
 <section class="at-stack"><h2>What is happening</h2>
 <p><strong>In the United States.</strong> Two federal judges issued the first substantive rulings in 2025, in cases brought by authors against Anthropic and Meta. Both treated training on books as fair use in the cases before them, and both judges found the use highly transformative.{c(K, "cr-pymnts")} The rulings concerned training only and left open what happens when outputs resemble or compete with the originals.{c(K, "cr-week")} One of those cases still ended in a $1.5 billion settlement over how the books were obtained.{c(K, "cr-pymnts")} Decisions in further cases are expected, and the central question is not settled.{c(K, "cr-cleary")}</p>
 <p><strong>In the United Kingdom.</strong> Getty Images largely failed in November 2025 to obtain a ruling against Stability AI over training on its photographs, and was later allowed to appeal part of the ruling.{c(K, "cr-pg")}</p>
-<p><strong>Licensing.</strong> Some disputes are turning into deals. Warner Music settled with two AI music companies and plans joint products with them.{c(K, "cr-pymnts")} Lawyers expect more licensing agreements between rights holders and developers.{c(K, "cr-nrf")}</p>
-<p><strong>Who owns the output.</strong> US law still requires a human author. Work produced entirely by AI is generally not protected, while work made with AI assistance may be.{c(K, "cr-nrf")}</p></section>
+<p><strong>Licensing.</strong> Some disputes are turning into deals. Warner Music settled with two AI music companies and plans joint products with them.{c(K, "cr-pymnts")}{c(K, "cr-wmg-udio")}{c(K, "cr-wmg-suno")} Lawyers expect more licensing agreements between rights holders and developers.{c(K, "cr-nrf")}</p>
+<p><strong>Who owns the output.</strong> US law still requires a human author. Work produced entirely by AI is generally not protected, while work made with AI assistance may be.{c(K, "cr-nrf")}{c(K, "cr-usco")}</p></section>
 <section class="at-stack"><h2>The ledger</h2>
 {ledger(["New tools for writing, images, music and video, at low cost.", "A licensing market that pays some rights holders." + c(K, "cr-pymnts")],
         ["Works used for training without consent or payment, which the first rulings mostly allowed." + c(K, "cr-dj"), "Competition from machine-made content in markets where creators sell." + c(K, "cr-week")],
@@ -733,7 +743,7 @@ def render(data: dict, stamp: dict, page) -> dict:
 <p>A 2026 paper in the Journal of Applied Ecology warns that uptake is outpacing oversight, and lists validation, data sovereignty and the environmental cost of the computing itself among the gaps.{c(K, "nf-jae")} South African scientists ranked AI among their top ten emerging issues, as both an opportunity and a risk.{c(K, "nf-conv")}</p></section>
 <section class="at-stack"><h2>Food</h2>
 <p>The World Bank reports early results of up to 38% higher yields and $580 more profit per hectare for Ethiopian smallholders using tailored AI advice. The figures come from a 2023 study, before today’s chat-based tools.{c(K, "nf-wb")} One advisory tool serves more than 350,000 plots in seven African countries through a messaging app.{c(K, "nf-wbblog")}</p>
-<p>The first randomised trial of AI advice for smallholders, with 1,935 rice farmers, found that farmers valued the service but saw no short-run change in yields or costs.{c(K, "nf-rct")} A review of 51 studies found most evidence came from simulations and models, with low-income countries under-represented.{c(K, "nf-3ie")} Poor connectivity, cost and low digital literacy may leave smallholders behind while large farms gain.{c(K, "nf-dte")}</p></section>
+<p>The first randomised trial of AI advice for smallholders, with 1,935 rice farmers, found that farmers valued the service but saw no short-run change in yields or costs. Its authors also report modest changes in how farmers managed their fields over the one growing season studied, mainly in crop protection (about 0.1 standard deviation).{c(K, "nf-rct")} A review of 51 studies found most evidence came from simulations and models, with low-income countries under-represented.{c(K, "nf-3ie")} Poor connectivity, cost and low digital literacy may leave smallholders behind while large farms gain.{c(K, "nf-dte")}</p></section>
 <section class="at-stack"><h2>The ledger</h2>
 {ledger(["Monitoring of species and habitats at a scale people cannot manage by hand." + c(K, "nf-scan"), "Farm advice that reaches smallholders by phone." + c(K, "nf-wbblog")],
         ["Data centres’ own demand for power, water and land, covered on other pages.", "Tools and data controlled far from the communities concerned." + c(K, "nf-scan"), "A widening gap between large and small farms." + c(K, "nf-dte")],
